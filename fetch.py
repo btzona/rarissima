@@ -167,8 +167,14 @@ INSECT_PATTERNS = [
     r"\bwasps\b",
     r"\bbee\b",
     r"\bbees\b",
-    r"\bfly\b",
-    r"\bflies\b",
+    # Bare "fly"/"flies" also matches the verb ("a bird flies"). Count the
+    # insect only in phrases where it is the noun.
+    r"\b(?:fruit|house|hover|crane|robber|soldier|tsetse|blow|flesh|sand|drain|black)\s+fl(?:y|ies)\b",
+    r"\bfl(?:y|ies)'",
+    r"\b(?:a|an|the|of|in)\s+flies\b",
+    r"\b(?:a|an|the)\s+fly\b",
+    r"\bfly\s+(?:larva|larvae|species|genus)\b",
+    r"\bwormlion\s+fly\b",
     r"\bdragonfl",
     r"\bdamselfl",
     r"\bcicada\b",
@@ -914,7 +920,12 @@ def article_kept(article: dict) -> bool:
         return False
     if BOILERPLATE_RE.search(blob):
         return False
-    if ARACHNID_RE.search(title) and not insect_signal(title):
+    # A bird, mammal, or arachnid in the headline is the subject. A Latin
+    # name of that animal, or the verb "flies", does not make it an insect
+    # paper. An insect named alongside it ("beetles in bird nests") still stays.
+    title_insect = insect_signal(title, binomial=False)
+    other_animal = ARACHNID_RE.search(title) or any(pattern.search(title) for pattern in EXCLUDE_RE)
+    if other_animal and not title_insect:
         return False
     if (
         article.get("source_id") in NEWS_SOURCE_IDS
@@ -1359,6 +1370,7 @@ def main() -> int:
         print(f"No articles collected and no previous ledger. Wrote empty {OUT}.")
         return 0
 
+    # cap_history re-checks every archived item, not only the ones just fetched.
     selected = cap_history(merge_articles(previous, collected))
     now = datetime.now(timezone.utc).isoformat()
     dated = [article["date"] for article in selected if article.get("date")]
