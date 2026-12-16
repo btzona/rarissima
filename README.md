@@ -6,12 +6,12 @@ Rarissima — Latin for roughly “the rarest things” — is a minimal static 
 
 Headlines and excerpts stay with their publishers. Each card links out.
 
-## Daily refresh
+## Weekly refresh
 
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) refreshes the ledger and deploys the site. It runs:
 
-- every day at 13:17 UTC
-- on every push to `main`
+- every Wednesday at 12:00 UTC (5:00 AM Arizona time, America/Phoenix, which stays UTC-7)
+- on every push to `main` (a code deploy also runs `fetch.py`, so articles can update then too)
 - when someone starts it by hand (`workflow_dispatch` on the Actions tab)
 
 The job runs `python3 fetch.py`, copies `index.html`, `css/`, `js/`, and `data/` into a static bundle, then publishes that bundle with the official GitHub Pages actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`).
