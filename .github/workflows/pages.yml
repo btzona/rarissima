@@ -1,5 +1,7 @@
 # Refresh entomology feeds, then publish the static site to GitHub Pages.
-# Runs daily, on every push to main, and on demand from the Actions tab.
+# The schedule is weekly: Wednesday 12:00 UTC, which is 5:00 AM in Arizona
+# (America/Phoenix, UTC-7, no daylight saving). Pushes to main and
+# workflow_dispatch still deploy, and those runs refresh the feeds too.
 #
 # configure-pages is called with enablement: true so it will try to turn Pages
 # on when the site does not exist yet. Creating a Pages site requires a token
@@ -15,8 +17,9 @@ on:
     branches:
       - main
   schedule:
-    # Daily, a few minutes past the hour so it misses the cron stampede.
-    - cron: "17 13 * * *"
+    # Wednesday 12:00 UTC = Wednesday 5:00 AM America/Phoenix (UTC-7, no DST).
+    # Day-of-week 3 is Wednesday. GitHub cron is UTC.
+    - cron: "0 12 * * 3"
   workflow_dispatch:
 
 permissions:
