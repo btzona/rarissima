@@ -115,7 +115,8 @@ FEEDS = [
     },
 ]
 
-# Rare / obscure / taxonomic relevance (primary filter)
+# Rarity signals only. Journal words like "systematic" and "phylogenetic"
+# are not enough: they tagged every Systematic Entomology citation.
 RARE_PATTERNS = [
     r"\brare\b",
     r"\brarer\b",
@@ -125,16 +126,14 @@ RARE_PATTERNS = [
     r"\bundescribed\b",
     r"\bnew species\b",
     r"\bnovel species\b",
+    r"\bsp\.?\s*nov\b",
+    r"\bspec\.?\s*nov\b",
     r"\bnewly (?:discovered|described|identified|found)\b",
     r"\brediscover(?:ed|y|ies)?\b",
     r"\bendangered\b",
-    r"\bthreatened\b",
     r"\bextinct(?:ion)?\b",
     r"\bfirst record\b",
     r"\btype specimen\b",
-    r"\btaxonom(?:y|ic|ist)\b",
-    r"\bsystematic(?:s)?\b",
-    r"\bphylogen(?:y|etic)\b",
     r"\bholotype\b",
     r"\bparatype\b",
     r"\bmicroendemic\b",
@@ -144,15 +143,12 @@ RARE_PATTERNS = [
     r"\bafter \d+ years\b",
     r"\blost species\b",
     r"\bghost species\b",
-    r"\bundescribed genus\b",
     r"\bnew genus\b",
+    r"\bnew family\b",
     r"\bnew tribe\b",
-    r"\brevision of\b",
-    r"\brevised\b",
     r"\bspecies complex\b",
-    r"\bcryptic diversity\b",
+    r"\bmultiple species within\b",
     r"\bdark taxa\b",
-    r"\bhyper.?diverse\b",
 ]
 
 # Must look insect / arthropod / entomology related for broader feeds
@@ -215,6 +211,31 @@ INSECT_PATTERNS = [
     r"\btrue bug\b",
     r"\bspringtail\b",
     r"\bcollembola\b",
+    r"\bheteroptera\b",
+    r"\bhomoptera\b",
+    r"\bcaterpillar\b",
+    r"\bjuvenile hormone\b",
+    r"\becdysone\b",
+    r"\bpancrustacean\b",
+    r"\bfulgoromorpha\b",
+    r"\bhesperiinae\b",
+    r"\bmosquito(?:e)?s?\b",
+    r"\blarval\b",
+    r"\bdipteran\b",
+    r"\bhemipteran\b",
+    r"\bcoleopteran\b",
+    r"\blepidopteran\b",
+    r"\bhymenopteran\b",
+    r"\borthopteran\b",
+    r"\bmonarchs?\b",
+    r"\bmealybugs?\b",
+    r"\bwhiteflies\b",
+    r"\bwhitefly\b",
+    r"\bthrips\b",
+    r"\bpsyllids?\b",
+    r"\bbark beetles?\b",
+    r"\bfireflies\b",
+    r"\bfirefly\b",
 ]
 
 # Soft demote / exclude obvious non-targets from broad feeds
@@ -407,7 +428,6 @@ def score_item(title: str, summary: str, source_id: str, trust: str) -> tuple[in
     insect = any(r.search(blob) for r in INSECT_RE)
     excluded = any(r.search(blob) for r in EXCLUDE_RE)
 
-    # High-trust entomology journals: accept even without rare keywords
     specialty = source_id in {"nature-entomology", "entomology-today", "wiley-sysent"}
 
     score = 0
@@ -416,69 +436,63 @@ def score_item(title: str, summary: str, source_id: str, trust: str) -> tuple[in
     if insect:
         score += 25
     if specialty:
-        score += 20
-        insect = True  # treat specialty feeds as insect-relevant
+        score += 10
     if trust == "high":
         score += 5
-    if excluded and not insect and not specialty:
-        score -= 50
+    if excluded and not insect:
+        score -= 30
 
-    # Primary rare filter pass
-    is_rare = rare and (insect or specialty)
-    # Fallback entomology research
-    is_ento = (insect or specialty) and not (excluded and not specialty)
+    # Specialty feeds are not an insect check. A journal can still publish
+    # corrections, career notes, or a paper on harvestmen.
+    is_rare = rare and insect
+    is_ento = insect
 
     return score, is_rare, is_ento
 
 
+LATIN_EPITHET_RE = re.compile(
+    r"(us|um|ae|ii|ensis|anum|ana|ata|osa|ica|ella|inus|atus|orum|arum|alis|iana|yi|iae|a|is|i)$",
+    re.I,
+)
+NOT_EPITHET = {
+    "species", "and", "the", "of", "from", "with", "was", "are", "has", "have",
+    "that", "this", "for", "its", "his", "her", "may", "could", "area", "asia",
+    "china", "india", "data", "media", "extra", "via", "bacteria", "fauna",
+    "flora", "larva", "pupa", "antenna", "idea", "delta", "alpha", "beta",
+    "genus", "subgenus", "virus", "thus", "plus", "versus", "status", "focus",
+    "group", "complex", "relationships", "indicates", "reveals", "shows",
+}
+GENUS_BLOCK = {
+    "The", "This", "These", "Those", "From", "With", "After", "Before", "During",
+    "Using", "Based", "Open", "Early", "Royal", "Journal", "Nature", "Science",
+    "Frontiers", "Systematic", "Entomology", "September", "October", "November",
+    "December", "January", "February", "March", "April", "August", "June", "July",
+    "Research", "How", "Watch", "Insect", "One", "False", "New", "South", "North",
+    "East", "West", "United", "Tribal", "Genetic", "Molecular", "Global", "First",
+    "Late", "Recent", "Two", "Three", "Four", "Five",
+}
+
+
 def detect_species(text: str) -> list[str]:
+    """Binomials that look like scientific names, not sentence openings."""
     found: list[str] = []
-    for m in BINOMIAL_RE.finditer(text):
-        name = m.group(1).strip()
-        # Filter obvious non-species
-        if name in COMMON_FALSE_BINOMIAL:
-            continue
-        words = name.split()
+    for m in BINOMIAL_RE.finditer(text or ""):
+        words = m.group(1).split()
         if len(words) < 2:
             continue
-        # Avoid "The Something", months, etc.
-        if words[0] in {
-            "The",
-            "This",
-            "These",
-            "Those",
-            "From",
-            "With",
-            "After",
-            "Before",
-            "During",
-            "Using",
-            "Based",
-            "Open",
-            "Early",
-            "Royal",
-            "Journal",
-            "Nature",
-            "Science",
-            "Frontiers",
-            "Systematic",
-            "Entomology",
-            "September",
-            "October",
-            "November",
-            "December",
-            "January",
-            "February",
-            "March",
-            "April",
-            "August",
-            "June",
-            "July",
-        }:
+        genus, epithet = words[0], words[1].strip(".,;:")
+        name = f"{genus} {epithet}"
+        if name in COMMON_FALSE_BINOMIAL or genus in GENUS_BLOCK:
+            continue
+        if not re.fullmatch(r"[A-Z][a-z]{2,}", genus):
+            continue
+        if not re.fullmatch(r"[a-z]{3,}", epithet):
+            continue
+        if epithet in NOT_EPITHET or not LATIN_EPITHET_RE.search(epithet):
             continue
         if name not in found:
             found.append(name)
-        if len(found) >= 3:
+        if len(found) >= 4:
             break
     return found
 
@@ -634,7 +648,7 @@ def fetch_pubmed_items(limit: int = 20) -> tuple[list[dict], str | None]:
             {
                 "title": title.rstrip("."),
                 "link": link,
-                "summary": f"PubMed record via {source}." if source else "PubMed record.",
+                "summary": "",
                 "date_raw": pubdate,
                 "date": date_iso,
                 "source": "PubMed",
@@ -769,6 +783,166 @@ def journal_name(rec: dict) -> str:
 MICROBE_JOURNAL_RE = re.compile(r"microbiol|mycolog|mycobiol|parasitolog|fungal biology", re.I)
 
 
+SITE_URL = "https://btzona.github.io/rarissima"
+
+NEWS_SOURCE_IDS = {
+    "entomology-today",
+    "sciencedaily-zoology",
+    "sciencedaily-animals",
+    "sciencedaily-ecology",
+    "phys-plants-animals",
+    "phys-ecology",
+    "frontiers-eco",
+}
+
+BOILERPLATE_RE = re.compile(
+    r"(issue information|author correction|retraction note|\bcorrigend|\berratum\b|"
+    r"standout early career|early career professional|into an entomologist|"
+    r"found (?:her|his|their) calling|running entomology societ|entomology societies|"
+    r"neurodiversity in entomology|station life|software engineers|"
+    r"harms to u\.?s\. science|parachute science|ipm lecture)",
+    re.I,
+)
+ARACHNID_RE = re.compile(
+    r"\b(scorpions?|spiders?|mites?|ticks?|harvestmen|harvestman|opiliones|"
+    r"araneae|acari|ixodida|varroa|haemaphysalis|ixodes|rhipicephalus)\b",
+    re.I,
+)
+PEST_NEWS_RE = re.compile(
+    r"\b(poultry|livestock feed|insect farming|lanternfl\w*|spotted-wing|"
+    r"pest removal|pest outbreak|screwworm|blueberry roots|eating bugs|"
+    r"invasive (?:asian )?(?:mantis|mantises|species)|vacuum shows potential)\b",
+    re.I,
+)
+TAXONOMIC_RE = re.compile(
+    r"\b(new species|sp\.?\s*nov|new genus|first record|cryptic|phylogen|revision)\b",
+    re.I,
+)
+INSECT_CLADE_RE = re.compile(r"\b[A-Z][a-z]{3,}(?:inae|ini)\b")
+
+
+def insect_signal(text: str, *, binomial: bool = True) -> bool:
+    if any(pattern.search(text) for pattern in INSECT_RE):
+        return True
+    if ORDER_IN_TITLE_RE.search(text):
+        return True
+    if INSECT_CLADE_RE.search(text):
+        return True
+    return bool(binomial and detect_species(text))
+
+
+def clean_title(title: str) -> str:
+    text = strip_html(title or "")
+    text = text.replace("\u00a0", " ")
+    # An English title run straight into its translation: "polyphylyOsynliga…"
+    split = re.search(r"(?<=[a-z])(?=[A-Z][a-z].{24,}$)", text)
+    if split:
+        text = text[: split.start()]
+    text = re.sub(r"\s+[†‡]+$", "", text)
+    text = re.sub(r"\s+([,;:.])", r"\1", text)
+    text = re.sub(r"\(\s+", "(", text)
+    text = re.sub(r"\s+\)", ")", text)
+    text = re.sub(r"\s+", " ", text).strip(" .")
+    return text
+
+
+def clean_summary(summary: str) -> str:
+    raw = summary or ""
+    raw = re.split(r"\s*\"?\s*data-image-caption=", raw, maxsplit=1)[0]
+    raw = re.sub(r"(?i)\s*<caption:[^>]*>", " ", raw)
+    text = strip_html(raw)
+    text = re.split(r"\(Photo by ", text, maxsplit=1)[0].strip(" \"")
+    text = re.sub(r"\s+([,;:.])", r"\1", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if re.fullmatch(r"(Europe PMC|PubMed)( record(?: via [^.]*)?\.?)?", text, re.I):
+        return ""
+    if re.search(r"Volume\s+\d+,\s*Issue\s+\d+", text) and len(text) < 160:
+        return ""
+    if re.match(r"^\(?Photo by ", text):
+        return ""
+    # A feed sometimes ships only the picture caption.
+    if re.search(r"\bsuch as this one\b", text, re.I) and not re.search(
+        r"\b(study|species|found|shows|reveals|research)\b", text, re.I
+    ):
+        return ""
+    return truncate(text, 320)
+
+
+def crossref_date(link: str) -> str | None:
+    doi = extract_doi(link or "")
+    if not doi:
+        return None
+    url = "https://api.crossref.org/works/" + urllib.parse.quote(doi)
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            payload = json.loads(resp.read().decode("utf-8", "replace"))
+    except Exception:
+        return None
+    issued = ((payload.get("message") or {}).get("issued") or {}).get("date-parts") or []
+    if not issued or not issued[0]:
+        return None
+    parts = issued[0]
+    year = int(parts[0])
+    month = int(parts[1]) if len(parts) > 1 else 1
+    day = int(parts[2]) if len(parts) > 2 else 1
+    try:
+        return datetime(year, month, day, tzinfo=timezone.utc).isoformat()
+    except ValueError:
+        return f"{year:04d}-{month:02d}-01T00:00:00+00:00"
+
+
+def polish_article(article: dict) -> dict:
+    item = dict(article)
+    item["title"] = clean_title(item.get("title") or "")
+    item["summary"] = clean_summary(item.get("summary") or "")
+    if not item.get("date"):
+        item["date"] = crossref_date(item.get("link") or "")
+    blob = f"{item['title']} {item['summary']}"
+    insect = insect_signal(blob)
+    item["species"] = detect_species(blob)
+    item["rare"] = bool(insect and any(pattern.search(blob) for pattern in RARE_RE))
+    return item
+
+
+def article_kept(article: dict) -> bool:
+    """True when the item is insect research rather than news, career, or another taxon."""
+    title = article.get("title") or ""
+    summary = article.get("summary") or ""
+    blob = f"{title} {summary}"
+    if len(title) < 8 or not str(article.get("link") or "").startswith("http"):
+        return False
+    if BOILERPLATE_RE.search(blob):
+        return False
+    if ARACHNID_RE.search(title) and not insect_signal(title):
+        return False
+    if (
+        article.get("source_id") in NEWS_SOURCE_IDS
+        and PEST_NEWS_RE.search(blob)
+        and not TAXONOMIC_RE.search(title)
+    ):
+        return False
+    if re.search(r"fungus beetles?", title, re.I):
+        return True
+    if article.get("source_id") in NEWS_SOURCE_IDS:
+        # A passing mention in the deck is not enough when the headline is about
+        # crops, livestock, or something other than the insect.
+        if insect_signal(title, binomial=False):
+            return True
+        if re.search(r"\b(plant|plants|strawberry|sheep|sperm|fertilization)\b", title, re.I):
+            return False
+        return bool(
+            re.search(
+                r"\b(ants?|bees?|wasps?|beetles?|butterfl\w*|moths?|mosquito(?:e)?s?|flies|fly)\b",
+                summary,
+                re.I,
+            )
+        )
+    if not insect_signal(blob):
+        return False
+    return True
+
+
 def archive_is_insect(article: dict) -> bool:
     """Europe PMC hits must describe an insect, not a microbe or mite that uses one as a host."""
     if article.get("source_id") != "europepmc":
@@ -790,11 +964,17 @@ def archive_is_insect(article: dict) -> bool:
 
 def cap_history(items: list[dict]) -> list[dict]:
     """Bound the ledger without letting the shelf stop short of April 2026."""
-    items = [
-        item
-        for item in items
-        if str(item.get("link") or "").startswith("http") and archive_is_insect(item)
-    ]
+    cleaned: list[dict] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        polished = polish_article(item)
+        if not article_kept(polished):
+            continue
+        if polished.get("source_id") == "europepmc" and not archive_is_insect(polished):
+            continue
+        cleaned.append(polished)
+    items = cleaned
     items.sort(key=history_sort_key)
     if len(items) <= HISTORY_CAP:
         return items
@@ -835,10 +1015,8 @@ def europepmc_record(rec: dict) -> dict | None:
         link = f"https://europepmc.org/article/MED/{pmid}"
     else:
         return None
-    summary = truncate(strip_html(rec.get("abstractText") or ""), 320)
+    summary = clean_summary(rec.get("abstractText") or "")
     journal = journal_name(rec)
-    if not summary:
-        summary = journal
     date_iso = publication_date(rec.get("firstPublicationDate") or rec.get("pubYear") or "")
     score, is_rare, is_ento = score_item(title, summary, "europepmc", "high")
     blob = f"{title} {summary}".lower()
@@ -943,9 +1121,96 @@ def fetch_europepmc_archive() -> tuple[list[dict], str | None]:
     return found, warning
 
 
+def rfc822(iso: str | None) -> str:
+    if not iso:
+        return ""
+    try:
+        dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S %z")
+
+
+def write_distribution(payload: dict) -> None:
+    """RSS, sitemap, and robots for the public site. Paths stay root-relative in the HTML."""
+    root = ROOT
+    articles = payload.get("articles") or []
+    channel = [
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+        "<rss version=\"2.0\">",
+        "<channel>",
+        "<title>Rarissima</title>",
+        "<link>" + SITE_URL + "/</link>",
+        "<description>Rare, cryptic, rediscovered, and newly described insect research.</description>",
+        "<language>en</language>",
+    ]
+    for article in articles[:100]:
+        anchor = SITE_URL + "/#a-" + str(article.get("id") or "")
+        title = html.escape(article.get("title") or "")
+        summary = html.escape(article.get("summary") or "")
+        original = html.escape(article.get("link") or "")
+        description = summary
+        if original:
+            description = (description + " " if description else "") + "Original: " + original
+        channel.append("<item>")
+        channel.append(f"<title>{title}</title>")
+        channel.append(f"<link>{html.escape(anchor)}</link>")
+        channel.append(f"<guid isPermaLink=\"true\">{html.escape(anchor)}</guid>")
+        if description:
+            channel.append(f"<description>{description}</description>")
+        published = rfc822(article.get("date"))
+        if published:
+            channel.append(f"<pubDate>{published}</pubDate>")
+        channel.append("</item>")
+    channel.append("</channel></rss>")
+    (root / "rss.xml").write_text("\n".join(channel) + "\n", encoding="utf-8")
+
+    urls = [SITE_URL + "/", SITE_URL + "/about.html"]
+    body = [
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+        "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
+    ]
+    for loc in urls:
+        body.append(f"<url><loc>{loc}</loc></url>")
+    body.append("</urlset>")
+    (root / "sitemap.xml").write_text("\n".join(body) + "\n", encoding="utf-8")
+    (root / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.xml\n",
+        encoding="utf-8",
+    )
+
+
 def write_ledger(payload: dict) -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_distribution(payload)
+
+
+def polish_only() -> int:
+    if not OUT.exists():
+        print(f"No ledger at {OUT}")
+        return 1
+    raw = json.loads(OUT.read_text(encoding="utf-8"))
+    previous = raw.get("articles") if isinstance(raw, dict) else []
+    selected = cap_history(previous if isinstance(previous, list) else [])
+    now = datetime.now(timezone.utc).isoformat()
+    dated = [article["date"] for article in selected if article.get("date")]
+    payload = {
+        "site": "Rarissima",
+        "subtitle": "Rare, cryptic, rediscovered, and newly described insect research",
+        "updated": raw.get("updated") or now,
+        "article_count": len(selected),
+        "rare_count": sum(1 for article in selected if article.get("rare")),
+        "feeds": raw.get("feeds") or [],
+        "articles": selected,
+    }
+    write_ledger(payload)
+    print(f"Polished {len(previous) if isinstance(previous, list) else 0} → {len(selected)} articles ({payload['rare_count']} rare)")
+    if dated:
+        print(f"Span {min(dated)[:10]} → {max(dated)[:10]}")
+    return 0
 
 
 def main() -> int:
@@ -1083,7 +1348,7 @@ def main() -> int:
         write_ledger(
             {
                 "site": "Rarissima",
-                "subtitle": "A ledger of obscure, rare, and newly illuminated insect research",
+                "subtitle": "Rare, cryptic, rediscovered, and newly described insect research",
                 "updated": now,
                 "article_count": 0,
                 "rare_count": 0,
@@ -1099,7 +1364,7 @@ def main() -> int:
     dated = [article["date"] for article in selected if article.get("date")]
     payload = {
         "site": "Rarissima",
-        "subtitle": "A ledger of obscure, rare, and newly illuminated insect research",
+        "subtitle": "Rare, cryptic, rediscovered, and newly described insect research",
         "updated": now,
         "article_count": len(selected),
         "rare_count": sum(1 for article in selected if article.get("rare")),
@@ -1115,4 +1380,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--polish" in sys.argv:
+        sys.exit(polish_only())
     sys.exit(main())

@@ -50,14 +50,19 @@ Then open [http://127.0.0.1:8765/rarissima/](http://127.0.0.1:8765/rarissima/).
 | Path | Role |
 |------|------|
 | `index.html` | Page shell |
-| `css/style.css` | Editorial layout, type, and color |
-| `img/curtis-plate-71.webp` | Header plate, John Curtis, *British Entomology* (1825), public domain |
-| `js/app.js` | Loads `data/articles.json`, filters, month groups, italics for taxa |
-| `fetch.py` | Feed fetch, Europe PMC backfill, and rare/entomology heuristics. Not deployed. |
+| `about.html` | What the index covers and how items are chosen |
+| `404.html` | Branded missing page |
+| `css/style.css` | Instrument layout, type, and color |
+| `css/fonts/` | Self-hosted Instrument Sans |
+| `img/og.png` | Share image, 1200×630 |
+| `img/favicon.svg` | Icon |
+| `js/app.js` | Loads `data/articles.json`, filters, search, month groups |
+| `rss.xml`, `sitemap.xml`, `robots.txt` | Feed and crawl files, rewritten when the ledger is |
+| `fetch.py` | Feed fetch, cleaning, and Europe PMC backfill. Not deployed. |
 | `data/articles.json` | Article ledger. The site reads this file in the browser. |
 
 `fetch.py` writes titles, sources, dates, excerpts, outbound links, any detected species names, a `rare` flag, and a per-feed status list. Screenshots or a `previews/` folder, if you add them later, are not part of the Pages artifact.
 
 ## Design
 
-Near-black elytra ground (`#07110e`) with chartreuse (`#dff64a`) for the wordmark, active filter, and data marks, fluorescent orange for rare flags, and an iridescent cyan for links. Headlines are Space Grotesk; body text is IBM Plex Sans; catalog metadata is IBM Plex Mono. The Curtis burying beetle is a small chartreuse duotone beside the title, credited in the footer. The page leads with a featured specimen, then an asymmetric month index rather than a uniform card grid. Nothing is republished in full.
+Pure black, white text, cool gray secondary text (`#c9ced6`), and one accent, electric blue (`#2f7bff`). Type is Instrument Sans, self-hosted. The page is a large wordmark, text tabs with counts, and a dense month-by-month table of papers. Asset paths are relative, so the same files work under `/rarissima/` and at a future domain root. Canonical and share URLs currently point at `https://btzona.github.io/rarissima/`. Nothing is republished in full.
