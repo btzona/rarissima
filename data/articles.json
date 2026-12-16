@@ -1,21 +1,21 @@
 {
   "site": "Rarissima",
   "subtitle": "Rare, cryptic, rediscovered, and newly described insect research",
-  "updated": "2026-12-16T06:37:19.795583+00:00",
-  "article_count": 158,
-  "rare_count": 92,
+  "updated": "2026-12-16T11:59:57.012501+00:00",
+  "article_count": 174,
+  "rare_count": 108,
   "feeds": [
     {
       "id": "nature-entomology",
       "name": "Nature (Entomology)",
       "ok": true,
-      "items": 30
+      "items": 23
     },
     {
       "id": "entomology-today",
       "name": "Entomology Today (ESA)",
       "ok": true,
-      "items": 10
+      "items": 9
     },
     {
       "id": "wiley-sysent",
@@ -27,13 +27,13 @@
       "id": "sciencedaily-zoology",
       "name": "ScienceDaily Zoology",
       "ok": true,
-      "items": 6
+      "items": 7
     },
     {
       "id": "sciencedaily-animals",
       "name": "ScienceDaily Animals",
       "ok": true,
-      "items": 1
+      "items": 2
     },
     {
       "id": "sciencedaily-ecology",
@@ -45,7 +45,7 @@
       "id": "phys-plants-animals",
       "name": "Phys.org Plants & Animals",
       "ok": true,
-      "items": 2
+      "items": 1
     },
     {
       "id": "phys-ecology",
@@ -68,8 +68,8 @@
     {
       "id": "europepmc",
       "name": "Europe PMC",
-      "ok": false,
-      "error": "2026-01: TimeoutError: The read operation timed out; 2026-02: HTTPError: HTTP Error 503: Service Temporarily Unavailable; 2026-03: HTTPError: HTTP Error 503: Service Temporarily Unavailable; 2026-04: HTTPError: HTTP Error 503: Service Temporarily Unavailable"
+      "ok": true,
+      "items": 106
     }
   ],
   "articles": [
@@ -244,6 +244,18 @@
       "species": []
     },
     {
+      "id": "8e2d9cd3d011e05c",
+      "title": "Scientists discover why some mosquitoes love you and others don't",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261106174541.htm",
+      "summary": "A surprising new study reveals that mosquitoes have very different tastes in humans, with each species attracted to its own combination of skin odors, chemicals, and bacteria. The discovery challenges the idea of a universal mosquito magnet and could lead to more effective repellents against dangerous…",
+      "source": "ScienceDaily Animals",
+      "source_id": "sciencedaily-animals",
+      "date": "2026-11-11T02:21:13+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
+    {
       "id": "031ace0ef8af5413",
       "title": "Exploring the historical biogeography of diving beetles (Coleoptera: Adephaga: Dytiscidae) and the determinants of their biogeographic range size",
       "link": "https://onlinelibrary.wiley.com/doi/10.1111/syen.70076?af=R",
@@ -342,6 +354,20 @@
       "species": []
     },
     {
+      "id": "bd85a380ce8cdab9",
+      "title": "Type-Based Morphological Reassessment of Nola yoshinensis and N. kanshireiensis (Lepidoptera, Nolidae), with Description of a Previously Misidentified New Species in Asia",
+      "link": "https://doi.org/10.3390/insects17101072",
+      "summary": "The identities of Nola yoshinensis (Wileman & West) and N. kanshireiensis (Wileman & South) have long been confused in East Asia, leading to repeated misidentifications in Korea and Japan. In this study, we re-examined the primary type material of both nominal species to clarify their true identities. Our results…",
+      "source": "Insects",
+      "source_id": "europepmc",
+      "date": "2026-10-16T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": [
+        "Nola yoshinensis"
+      ]
+    },
+    {
       "id": "8b3d80ab25fff78a",
       "title": "Two brain circuits coordinate fruit flies' wing and leg movements to threaten rivals",
       "link": "https://phys.org/news/2026-10-brain-circuits-fruit-flies-wing.html",
@@ -406,6 +432,30 @@
       "species": []
     },
     {
+      "id": "655286b58aac9bc1",
+      "title": "Review of the Genus Dolophrades Bates, 1884 (Coleoptera: Cerambycidae: Lamiinae: Morimopsini), with Description of a New Species from China",
+      "link": "https://doi.org/10.3390/insects17101031",
+      "summary": "Taxonomic notes on the genus Dolophrades Bates, 1884 are presented. D. tianmushanensis Yang, Xie & W. Wang sp. nov. from Tianmushan National Nature Reserve, Zhejiang Province, China, is described and illustrated. D. punctatus (Pic, 1934), stat. restit., and D. subdenudatus Gressitt, 1938, stat. restit., are…",
+      "source": "Insects",
+      "source_id": "europepmc",
+      "date": "2026-10-08T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": []
+    },
+    {
+      "id": "e08940e161862b21",
+      "title": "Genome-wide SNP data reveal phylogenetic relationships and further new species of lace bugs (Hemiptera, Heteroptera, Tingidae) endemic to the Japanese oceanic islands (the Ogasawara Islands), providing insight into their speciation",
+      "link": "https://doi.org/10.3897/zookeys.1294.205145",
+      "summary": "The Ogasawara Islands of Japan are oceanic islands that are home to two endemic genera of lace bugs (Hemiptera, Heteroptera, Tingidae), namely, Acanthomoplax Souma & Kamitani, 2021 (Tinginae, Tingini) and Omoplax Horváth, 1912 (Tinginae, Tingini). In the present study, phylogenetic analysis, using genome-wide…",
+      "source": "ZooKeys",
+      "source_id": "europepmc",
+      "date": "2026-10-08T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": []
+    },
+    {
       "id": "13081755628d8abd",
       "title": "Tropical trees built homes for ants. Wasps are taking them over",
       "link": "https://www.sciencedaily.com/releases/2026/10/261004001832.htm",
@@ -425,7 +475,7 @@
       "source": "Nature (Entomology)",
       "source_id": "nature-entomology",
       "date": "2026-10-05T00:00:00+00:00",
-      "score": 25,
+      "score": 40,
       "rare": false,
       "species": [
         "Keroplatus testaceus"
@@ -456,6 +506,44 @@
       "species": []
     },
     {
+      "id": "1825af4b18bf2125",
+      "title": "Hybrid species evolution between cryptic and sympatric weevil species",
+      "link": "https://doi.org/10.1098/rspb.2026.1745",
+      "summary": "Hybridization may generate a variety of evolutionary outcomes, including novel hybrid species without a change in ploidy. Within this process, referred to as homoploid hybrid speciation (HHS), selection on recombinant traits is often invoked as the driver of reproductive isolation (RI) between hybrid and parental…",
+      "source": "Proceedings. Biological sciences",
+      "source_id": "europepmc",
+      "date": "2026-10-01T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": []
+    },
+    {
+      "id": "3432fbfa8a5b450d",
+      "title": "Cryptic Genetic Differentiation of the Cicada Vagitanus terminalis in the South Ryukyu Islands",
+      "link": "https://doi.org/10.2108/zs260028",
+      "summary": "The biota of the southern part of the Ryukyu Archipelago (South Ryukyu) is considered to have been formed relatively recently by organisms that migrated from Taiwan Island and continental China. However, phylogeographic patterns of insect species in South Ryukyu remain largely unexplored. In this study, we elucidated…",
+      "source": "Zoological science",
+      "source_id": "europepmc",
+      "date": "2026-10-01T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": [
+        "Vagitanus terminalis"
+      ]
+    },
+    {
+      "id": "66409d76a1ed0fe6",
+      "title": "Integrative systematics of the Neotropical doryctine wasp genus Panama (Hymenoptera: Braconidae) and related genera with the description of a new genus",
+      "link": "https://doi.org/10.1071/is26039",
+      "summary": "Context Panama Marsh (Hymenoptera: Braconidae) is a Neotropical doryctine wasp genus erected to contain a single species, P. canalia Marsh, primarily based on its distinctly extended pronotum forming a pronotal collar. Although several morphologically similar genera also possess this feature, it has historically been…",
+      "source": "Invertebrate systematics",
+      "source_id": "europepmc",
+      "date": "2026-10-01T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": []
+    },
+    {
       "id": "c90ab8ff95aaf3b3",
       "title": "Reading the Rainbow: Butterfly Color Signals Combine UV, Visible Light",
       "link": "https://entomologytoday.org/2026/09/30/butterfly-color-signals-combine-ultraviolet-visible-light/",
@@ -480,6 +568,33 @@
       "species": []
     },
     {
+      "id": "cc6abba9738e459a",
+      "title": "First record of Zaitzevia Champion, 1923 (Coleoptera, Elmidae) from Fujian Province, China, with descriptions of two new species",
+      "link": "https://doi.org/10.3897/zookeys.1293.196561",
+      "summary": "Two new species of the riffle beetle genus Zaitzevia Champion, 1923 are described from Fujian Province, southeastern China: Z. longyanensis sp. nov. and Z. yanfengi sp. nov. The genus Zaitzevia is here recorded from Fujian for the first time. Photographs of diagnostic characters are provided.",
+      "source": "ZooKeys",
+      "source_id": "europepmc",
+      "date": "2026-09-29T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": []
+    },
+    {
+      "id": "e72c810422e31e56",
+      "title": "Three new species of Eucorydia Hebard, 1929 (Blattodea, Corydioidea, Corydiidae) from China, with notes on female genitalia",
+      "link": "https://doi.org/10.3897/zookeys.1293.199475",
+      "summary": "Three new species of Eucorydia from China are described using an integrative taxonomic approach combining morphology and COI sequences, with ASAP and GMYC methods: Eucorydia parva Cai & Che, sp. nov., Eucorydia qinlingensis Cai & Che, sp. nov., and Eucorydia absens Cai & Che, sp. nov. The female genitalia are…",
+      "source": "ZooKeys",
+      "source_id": "europepmc",
+      "date": "2026-09-28T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": [
+        "Eucorydia parva",
+        "Eucorydia qinlingensis"
+      ]
+    },
+    {
       "id": "01607fec4dc2cc27",
       "title": "Crop protection: A new method for understanding insect sexual communication",
       "link": "https://phys.org/news/2026-09-crop-method-insect-sexual-communication.html",
@@ -490,6 +605,34 @@
       "score": 25,
       "rare": false,
       "species": []
+    },
+    {
+      "id": "50cdc5852cf082b8",
+      "title": "First larval description of Nipponomyia Alexander (Diptera, Pediciidae) with a new species from South Korea",
+      "link": "https://doi.org/10.3897/zookeys.1293.201884",
+      "summary": "This study presents the first description of the larval stage of the crane fly genus Nipponomyia Alexander, 1924 (Diptera: Pediciidae), based on material from South Korea. In addition, a new species, Nipponomyia kalbongsanica Podenas & Podeniene, sp. nov., is described, representing the first record of the genus from…",
+      "source": "ZooKeys",
+      "source_id": "europepmc",
+      "date": "2026-09-25T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": [
+        "Nipponomyia kalbongsanica"
+      ]
+    },
+    {
+      "id": "7343bc17d829d737",
+      "title": "First record of Aximopsis s.l. (Hymenoptera, Eurytomidae) from China, with description of a new species parasitising the larvae of the coastal pollinator Ceratina smaragdula (Hymenoptera, Apidae)",
+      "link": "https://doi.org/10.3897/bdj.14.e206796",
+      "summary": "Background The genus Aximopsis sensu lato (Hymenoptera, Eurytomidae) is a cosmopolitan group of parasitoid wasps, currently comprising 43 described species. The genus is defined by a suite of homoplastic morphological characters and its taxonomic boundaries remain unstable, with recent molecular phylogenies…",
+      "source": "Biodiversity data journal",
+      "source_id": "europepmc",
+      "date": "2026-09-25T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": [
+        "Ceratina smaragdula"
+      ]
     },
     {
       "id": "246666f51305bec6",
@@ -532,6 +675,18 @@
       ]
     },
     {
+      "id": "507e79a3e88815a1",
+      "title": "The Aphid Genus Lachnus Burmeister, 1835 in Caucasus with Description of a New Species (Hemiptera, Aphididae, Lachninae)",
+      "link": "https://doi.org/10.3390/insects17100983",
+      "summary": "The genus Lachnus Burmeister, 1835 (Hemiptera, Aphididae, Lachninae) comprises 35 valid species of medium to large-sized aphids associated with trees belonging to various plant families, mostly Fagaceae. This work reviews Lachnus species recorded so far in Transcaucasia (Georgia, Armenia, and Azerbaijan) and includes…",
+      "source": "Insects",
+      "source_id": "europepmc",
+      "date": "2026-09-23T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": []
+    },
+    {
       "id": "b9fb90506b2284b0",
       "title": "Yahganona nom. nov., a replacement name for the South American moth genus Ona Sihvonen, Hausmann & Brehm (Lepidoptera: Apoprogonidae)",
       "link": "https://resjournals.onlinelibrary.wiley.com/doi/10.1111/syen.70070?af=R",
@@ -541,6 +696,18 @@
       "date": "2026-09-22T06:29:28+00:00",
       "score": 90,
       "rare": false,
+      "species": []
+    },
+    {
+      "id": "453aeb814da8c2e1",
+      "title": "Whitefly Cryptic Species in Nigeria-Cameroon Border Regions and Their Acquired Cassava Mosaic Begomoviruses",
+      "link": "https://doi.org/10.3390/insects17100979",
+      "summary": "The whitefly vector remains a key factor in the continued prevalence of Cassava Mosaic Disease (CMD) and the threat of Cassava Brown Streak Disease (CBSD) to unaffected regions in Central and West Africa. Cross-border surveillance is critical because borders serve as the first entry point for pests and pathogens…",
+      "source": "Insects",
+      "source_id": "europepmc",
+      "date": "2026-09-22T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
       "species": []
     },
     {
@@ -634,20 +801,6 @@
       "species": []
     },
     {
-      "id": "3ada1eaccc39e10d",
-      "title": "The gut microbiome of Haemaphysalis longicornis mediates detoxification of the plant-derived insecticide Cinnamaldehyde",
-      "link": "https://www.nature.com/articles/s42003-026-10954-x",
-      "summary": "",
-      "source": "Nature (Entomology)",
-      "source_id": "nature-entomology",
-      "date": "2026-09-14T00:00:00+00:00",
-      "score": 25,
-      "rare": false,
-      "species": [
-        "Haemaphysalis longicornis"
-      ]
-    },
-    {
       "id": "371e00a9f293d7ce",
       "title": "Wasps are disappearing this summer, and scientists are worried",
       "link": "https://www.sciencedaily.com/releases/2026/09/260911003901.htm",
@@ -663,7 +816,7 @@
       "id": "3d3c337d540017e5",
       "title": "Integrative Taxonomic Study of Chinese Anastatus (Hymenoptera: Eupelmidae) Based on Morphology and COI Barcoding, with Description of Eleven New Species",
       "link": "https://doi.org/10.3390/insects17090918",
-      "summary": "Thirty-two Chinese Anastatus species (Hymenoptera: Chalcidoidea: Eupelmidae) are studied, comprising 20 previously described species and 11 new species. Ten of the new species belong to the subgenus A. ( Anastatus ): A. ( Anastatus ) nozdormu sp. nov., A. ( Anastatus ) kryptos sp. nov., A. ( Anastatus )…",
+      "summary": "Thirty-two Chinese Anastatus species (Hymenoptera: Chalcidoidea: Eupelmidae) are studied, comprising 20 previously described species and 11 new species. Ten of the new species belong to the subgenus A. ( Anastatus ): A. ( Anastatus ) nozdormu sp. nov., A. ( Anastatus ) kryptos sp. nov., A. ( Anastatus ) napoleonis…",
       "source": "Insects",
       "source_id": "europepmc",
       "date": "2026-09-01T00:00:00+00:00",
@@ -705,7 +858,7 @@
       "source": "Nature (Entomology)",
       "source_id": "nature-entomology",
       "date": "2026-08-29T00:00:00+00:00",
-      "score": 25,
+      "score": 40,
       "rare": false,
       "species": []
     },
@@ -755,7 +908,7 @@
       "source": "Nature (Entomology)",
       "source_id": "nature-entomology",
       "date": "2026-08-26T00:00:00+00:00",
-      "score": 25,
+      "score": 40,
       "rare": false,
       "species": []
     },
@@ -786,6 +939,20 @@
       "species": []
     },
     {
+      "id": "8212a28d121b895e",
+      "title": "The Cambrian crown-group pancrustacean Sunella chimera sp. nov. with raptorial anteriormost appendages",
+      "link": "https://www.nature.com/articles/s42003-026-10772-1",
+      "summary": "",
+      "source": "Nature (Entomology)",
+      "source_id": "nature-entomology",
+      "date": "2026-08-24T00:00:00+00:00",
+      "score": 80,
+      "rare": true,
+      "species": [
+        "Sunella chimera"
+      ]
+    },
+    {
       "id": "2ccc4a356fcd151e",
       "title": "New Genus, a New Species, and New Combinations in Edessinae (Hemiptera: Pentatomidae)",
       "link": "https://doi.org/10.1007/s13744-026-01425-3",
@@ -797,20 +964,6 @@
       "rare": true,
       "species": [
         "Notochlora dolichocera"
-      ]
-    },
-    {
-      "id": "8212a28d121b895e",
-      "title": "The Cambrian crown-group pancrustacean Sunella chimera sp. nov. with raptorial anteriormost appendages",
-      "link": "https://www.nature.com/articles/s42003-026-10772-1",
-      "summary": "",
-      "source": "Nature (Entomology)",
-      "source_id": "nature-entomology",
-      "date": "2026-08-24T00:00:00+00:00",
-      "score": 25,
-      "rare": true,
-      "species": [
-        "Sunella chimera"
       ]
     },
     {
@@ -869,7 +1022,7 @@
       "id": "66136d55292c0461",
       "title": "Three bamboo-feeding new species of the genus Vekunta Distant (Hemiptera, Fulgoromorpha, Derbidae) from Guizhou Province, China",
       "link": "https://doi.org/10.3897/zookeys.1289.186813",
-      "summary": "Three bamboo-feeding new species of the genus Vekunta Distant, 1906, V. deflecta Yao, Sui & Chen, sp. nov., V. fodingshanensis Yao, Sui & Chen, sp. nov. and V. furcata Yao, Sui & Chen, sp. nov., are described and illustrated from Guizhou Province, China. Vekunta fuscolineata, previously known from Korea, is…",
+      "summary": "Three bamboo-feeding new species of the genus Vekunta Distant, 1906, V. deflecta Yao, Sui & Chen, sp. nov., V. fodingshanensis Yao, Sui & Chen, sp. nov. and V. furcata Yao, Sui & Chen, sp. nov., are described and illustrated from Guizhou Province, China. Vekunta fuscolineata, previously known from Korea, is recorded…",
       "source": "ZooKeys",
       "source_id": "europepmc",
       "date": "2026-08-14T00:00:00+00:00",
@@ -989,7 +1142,7 @@
       "source": "Nature (Entomology)",
       "source_id": "nature-entomology",
       "date": "2026-07-24T00:00:00+00:00",
-      "score": 25,
+      "score": 40,
       "rare": false,
       "species": []
     },
@@ -1037,7 +1190,7 @@
       "source": "Nature (Entomology)",
       "source_id": "nature-entomology",
       "date": "2026-07-17T00:00:00+00:00",
-      "score": 25,
+      "score": 40,
       "rare": false,
       "species": [
         "Corizus hyoscyami"
@@ -1177,7 +1330,7 @@
       "id": "892a341d0de2be02",
       "title": "A new species of the genus Lucanus Scopoli, 1763 (Coleoptera: Lucanidae: Lucaninae) from southwestern China",
       "link": "https://doi.org/10.11646/zootaxa.5845.1.11",
-      "summary": "A new stag beetle species, Lucanus langya Li, Huang, Wang & Zhan, sp. nov., is described from Yunnan, China. Morphological differences between this new species and its closely related congeners L. prossi Zilioli, 2000 and L. dirki Schenk, 2002 are presented. Comprehensive illustrations are also provided for all…",
+      "summary": "A new stag beetle species, Lucanus langya Li, Huang, Wang & Zhan, sp. nov., is described from Yunnan, China. Morphological differences between this new species and its closely related congeners L. prossi Zilioli, 2000 and L. dirki Schenk, 2002 are presented. Comprehensive illustrations are also provided for all three…",
       "source": "Zootaxa",
       "source_id": "europepmc",
       "date": "2026-07-03T00:00:00+00:00",
@@ -1269,7 +1422,7 @@
       "source": "Nature (Entomology)",
       "source_id": "nature-entomology",
       "date": "2026-07-02T00:00:00+00:00",
-      "score": 25,
+      "score": 40,
       "rare": false,
       "species": []
     },
@@ -1336,6 +1489,18 @@
       "date": "2026-06-30T00:00:00+00:00",
       "score": 50,
       "rare": false,
+      "species": []
+    },
+    {
+      "id": "3e8ccaeac2d5923b",
+      "title": "Bacteriomes, cryptic forms and evolution of a common wireworm pest species, Hypnoidus bicolor",
+      "link": "https://doi.org/10.1111/imb.70054",
+      "summary": "Like other insects, coleopterans harbour dynamic bacteriomes that shape core aspects of their life history. The bacteriomes of several wireworm species (Coleoptera: Elateridae) have been described; however, little research has been undertaken to determine the factors that influence their structure and composition…",
+      "source": "Insect molecular biology",
+      "source_id": "europepmc",
+      "date": "2026-06-26T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
       "species": []
     },
     {
@@ -1539,7 +1704,7 @@
       "id": "28cef817d2daddc6",
       "title": "Ocnogyna florianii- a new species from the Sichuan Province, China (Lepidoptera, Erebidae)",
       "link": "https://doi.org/10.11646/zootaxa.5802.3.11",
-      "summary": "A new species of the genus Ocnogyna Lederer, 1853, O. florianii sp. nov., is described from Sichuan Province, China. It is the first species of the genus known from East Asia; previously, Ocnogyna loewii pallidior Christoph, 1884 was reportedly the easternmost taxon distributed in Central Asia from Turkmenistan to…",
+      "summary": "A new species of the genus Ocnogyna Lederer, 1853, O. florianii sp. nov., is described from Sichuan Province, China. It is the first species of the genus known from East Asia; previously, Ocnogyna loewii pallidior Christoph, 1884 was reportedly the easternmost taxon distributed in Central Asia from Turkmenistan to SW…",
       "source": "Zootaxa",
       "source_id": "europepmc",
       "date": "2026-05-05T00:00:00+00:00",
@@ -1650,7 +1815,7 @@
       "id": "0ce04cedf25d6e27",
       "title": "Two new species of the cicada genus Auritibicen (Hemiptera: Cicadidae) from China",
       "link": "https://doi.org/10.11646/zootaxa.5802.1.6",
-      "summary": "Two new species of the genus Auritibicen, A. nani Wang & Wei sp. nov. and A. bofani Wang & Wei sp. nov., are described, which were discovered from Mount Emei and the Shennongjia Mountains, China, respectively. The relationships of the two new species to related taxa are discussed based on morphological characters…",
+      "summary": "Two new species of the genus Auritibicen, A. nani Wang & Wei sp. nov. and A. bofani Wang & Wei sp. nov., are described, which were discovered from Mount Emei and the Shennongjia Mountains, China, respectively. The relationships of the two new species to related taxa are discussed based on morphological characters and…",
       "source": "Zootaxa",
       "source_id": "europepmc",
       "date": "2026-05-01T00:00:00+00:00",
@@ -1938,7 +2103,7 @@
       "id": "4cd30f723f60ced7",
       "title": "Wyeomyia (Miamyia) argentina, a new species of mosquito (Diptera: Culicidae) from Argentina",
       "link": "https://doi.org/10.11646/zootaxa.5760.5.3",
-      "summary": "Wyeomyia ( Miamyia ) argentina, a new mosquito species from Corrientes Province, northeastern Argentina, is described based on morphological characters of the adult female and male, male genitalia, pupa and fourth-instar larva. Morphological characteristics of Wy. argentina are compared with other species of…",
+      "summary": "Wyeomyia ( Miamyia ) argentina, a new mosquito species from Corrientes Province, northeastern Argentina, is described based on morphological characters of the adult female and male, male genitalia, pupa and fourth-instar larva. Morphological characteristics of Wy. argentina are compared with other species of subgenus…",
       "source": "Zootaxa",
       "source_id": "europepmc",
       "date": "2026-02-26T00:00:00+00:00",
@@ -2069,6 +2234,47 @@
         "Acromantis vaorum",
         "Acromantis magna"
       ]
+    },
+    {
+      "id": "515d5f0fc2097fce",
+      "title": "Two new species of tribe Schistopterini (Diptera: Tephritidae: Tephritinae) with an updated key to species from the Oriental region",
+      "link": "https://doi.org/10.11646/zootaxa.5750.2.4",
+      "summary": "Two new species of Schistopterini, Rhabdochaeta octomaculata Nikhil & David, sp. nov. and Rhochmopterum nongshillong Nikhil & David, sp. nov. are described, illustrated from India and keys to all species of these genera from the Oriental Region is provided.",
+      "source": "Zootaxa",
+      "source_id": "europepmc",
+      "date": "2026-01-20T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": [
+        "Rhabdochaeta octomaculata"
+      ]
+    },
+    {
+      "id": "4a300cc2445066e8",
+      "title": "Taxonomic and morphological characterization of genus Neolimnus Linnavuori (Hemiptera: Cicadellidae, Deltocephalinae, Phlepsiini), with description of two new species",
+      "link": "https://doi.org/10.11646/zootaxa.5750.2.3",
+      "summary": "The genus Neolimnus Linnavuori, 1953 is revised and its differential diagnostic characters are given. Six species in two subgenera are reviewed. Neolimnus ageratus bicornis Heller & Linnavuori, 1968 is considered here to be a nomen nudum. A lectotype is designated for Deltocephalus ageratus Melichar, 1904. Two new…",
+      "source": "Zootaxa",
+      "source_id": "europepmc",
+      "date": "2026-01-20T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": [
+        "Neolimnus ageratus",
+        "Deltocephalus ageratus"
+      ]
+    },
+    {
+      "id": "a5af03065e1020b3",
+      "title": "Review of the Strepsiptera fauna of the Nordic countries with the description of two new species of Stylops Kirby (Stylopidae)",
+      "link": "https://doi.org/10.11646/zootaxa.5750.2.1",
+      "summary": "Twisted-winged parasites (Strepsiptera) is a small insect order with around 610 species worldwide and whose members are obligate parasites of other insects. While recent advances in molecular methods have significantly improved our understanding of the species diversity, there is no review of Strepsiptera diversity…",
+      "source": "Zootaxa",
+      "source_id": "europepmc",
+      "date": "2026-01-20T00:00:00+00:00",
+      "score": 70,
+      "rare": true,
+      "species": []
     },
     {
       "id": "1c55280c8df82675",
