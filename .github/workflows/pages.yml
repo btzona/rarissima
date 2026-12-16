@@ -55,7 +55,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          cp index.html _site/
+          cp index.html 404.html about.html robots.txt sitemap.xml rss.xml _site/
           cp -a css js data img _site/
 
       - name: Configure GitHub Pages
