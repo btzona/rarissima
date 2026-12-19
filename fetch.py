@@ -242,6 +242,7 @@ INSECT_PATTERNS = [
     r"\bbark beetles?\b",
     r"\bfireflies\b",
     r"\bfirefly\b",
+    r"\bwireworms?\b",
 ]
 
 # Soft demote / exclude obvious non-targets from broad feeds
@@ -825,6 +826,14 @@ TAXONOMIC_RE = re.compile(
     re.I,
 )
 INSECT_CLADE_RE = re.compile(r"\b[A-Z][a-z]{3,}(?:inae|ini)\b")
+# A headline whose subject is a microbe stays out unless the headline also
+# names the insect. Wolbachia in a butterfly paper, or a wireworm bacteriome,
+# is insect research. "How bacterial flagella synchronize" is not.
+MICROBE_SUBJECT_RE = re.compile(
+    r"\b(bacterium|bacteria|bacterial|bacteriome\w*|microbe|microbes|microbial|"
+    r"flagell\w*|virus|viruses|viral)\b",
+    re.I,
+)
 
 
 def insect_signal(text: str, *, binomial: bool = True) -> bool:
@@ -935,6 +944,10 @@ def article_kept(article: dict) -> bool:
         return False
     if re.search(r"fungus beetles?", title, re.I):
         return True
+    # A passing insect word in the deck, or the verb "fly", must not keep a
+    # bacteria story. Insect-microbe papers name the insect in the title.
+    if MICROBE_SUBJECT_RE.search(title) and not insect_signal(title):
+        return False
     if article.get("source_id") in NEWS_SOURCE_IDS:
         # A passing mention in the deck is not enough when the headline is about
         # crops, livestock, or something other than the insect.
@@ -944,7 +957,8 @@ def article_kept(article: dict) -> bool:
             return False
         return bool(
             re.search(
-                r"\b(ants?|bees?|wasps?|beetles?|butterfl\w*|moths?|mosquito(?:e)?s?|flies|fly)\b",
+                r"\b(ants?|bees?|wasps?|beetles?|butterfl\w*|moths?|mosquito(?:e)?s?|"
+                r"fireflies|firefly|fruit\s+fl(?:y|ies)|house\s+fl(?:y|ies))\b",
                 summary,
                 re.I,
             )
