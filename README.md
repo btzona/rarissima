@@ -8,13 +8,13 @@ Headlines and excerpts stay with their publishers. Each card links out.
 
 ## Weekly refresh
 
-[`.github/workflows/pages.yml`](.github/workflows/pages.yml) refreshes the ledger and deploys the site. It runs:
+Article updates wait for review. [`.github/workflows/weekly-refresh.yml`](.github/workflows/weekly-refresh.yml) runs `python3 fetch.py` every Wednesday at 12:00 UTC (5:00 AM Arizona time, America/Phoenix, which stays UTC-7) and when started by hand (`workflow_dispatch`). If the article list changed, it force-updates the `weekly-refresh` branch from `main` and opens or updates a pull request titled `Weekly article refresh (YYYY-MM-DD)`. The pull request body lists each new article. Nothing from that run is published until the pull request is merged.
 
-- every Wednesday at 12:00 UTC (5:00 AM Arizona time, America/Phoenix, which stays UTC-7)
-- on every push to `main` (a code deploy also runs `fetch.py`, so articles can update then too)
-- when someone starts it by hand (`workflow_dispatch` on the Actions tab)
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) deploys the files already committed on `main`. It runs on every push to `main` and on `workflow_dispatch`. It does not run `fetch.py`, so a design or code merge publishes the reviewed ledger and does not pull in new articles.
 
-The job runs `python3 fetch.py`, copies `index.html`, `css/`, `js/`, and `data/` into a static bundle, then publishes that bundle with the official GitHub Pages actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`).
+The deploy copies `index.html`, `css/`, `js/`, `data/`, `rss.xml`, and the other public files into a static bundle, then publishes that bundle with the official GitHub Pages actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`).
+
+The weekly pull request needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. A pull request opened by GitHub Actions does not start other workflows. Merging it is a push to `main`, and that push deploys the reviewed ledger.
 
 A feed that fails is logged and skipped. PubMed often blocks GitHub-hosted runners and returns an HTML warning instead of XML; that does not fail the build. If a run collects no articles at all, `fetch.py` leaves the existing `data/articles.json` in place and exits successfully.
 

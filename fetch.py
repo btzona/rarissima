@@ -807,7 +807,9 @@ BOILERPLATE_RE = re.compile(
     r"standout early career|early career professional|into an entomologist|"
     r"found (?:her|his|their) calling|running entomology societ|entomology societies|"
     r"neurodiversity in entomology|station life|software engineers|"
-    r"harms to u\.?s\. science|parachute science|ipm lecture)",
+    r"harms to u\.?s\. science|parachute science|ipm lecture|"
+    r"how one entomologist|got (?:his|her|their) start|"
+    r"grandfather(?:'|’)s farm|early interest in (?:agriculture|entomology))",
     re.I,
 )
 ARACHNID_RE = re.compile(
