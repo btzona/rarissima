@@ -1,8 +1,8 @@
 {
   "site": "Rarissima",
   "subtitle": "Rare, cryptic, rediscovered, and newly described insect research",
-  "updated": "2026-12-16T11:59:57.012501+00:00",
-  "article_count": 174,
+  "updated": "2026-12-16T20:43:57.721864+00:00",
+  "article_count": 175,
   "rare_count": 108,
   "feeds": [
     {
@@ -45,7 +45,7 @@
       "id": "phys-plants-animals",
       "name": "Phys.org Plants & Animals",
       "ok": true,
-      "items": 1
+      "items": 2
     },
     {
       "id": "phys-ecology",
@@ -69,10 +69,23 @@
       "id": "europepmc",
       "name": "Europe PMC",
       "ok": true,
-      "items": 106
+      "items": 7,
+      "warning": "2026-02: TimeoutError: The read operation timed out; 2026-03: TimeoutError: The read operation timed out; 2026-04: TimeoutError: The read operation timed out; 2026-05: TimeoutError: The read operation timed out"
     }
   ],
   "articles": [
+    {
+      "id": "80c1c0ec25783528",
+      "title": "A buzz-worthy map: California's bee diversity revealed",
+      "link": "https://phys.org/news/2026-12-worthy-california-bee-diversity-revealed.html",
+      "summary": "California is home to more than 1,700 types of native bees, which pollinate not only the Golden State's iconic wildflowers but also the farms and orchards of the nation's most valuable agricultural regions. But until now no one had mapped where these species are found across the state.",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-16T14:40:01+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
     {
       "id": "d69fdb4b69935e2b",
       "title": "Watch Out for the Little Guy: Increasing Temperatures Affect Dung Beetle Behavior, Reproduction",
