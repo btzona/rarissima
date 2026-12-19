@@ -1,0 +1,135 @@
+# Fetch new articles and open a review pull request. Nothing here deploys.
+# The schedule is Wednesday 12:00 UTC, which is 5:00 AM in Arizona
+# (America/Phoenix, UTC-7, no daylight saving).
+#
+# Opening the pull request needs "Allow GitHub Actions to create and approve
+# pull requests" turned on under Settings → Actions → General. A pull request
+# opened with GITHUB_TOKEN does not start other workflows. Merging it is a
+# push to main, and that push runs the Pages deploy of the reviewed ledger.
+
+name: Weekly article refresh
+
+on:
+  schedule:
+    # Wednesday 12:00 UTC = Wednesday 5:00 AM America/Phoenix (UTC-7, no DST).
+    - cron: "0 12 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Refresh feeds
+        run: python3 fetch.py
+
+      - name: Open or update the review pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - << 'PY'
+          import json, subprocess, pathlib
+
+          def load(path):
+              return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+
+          before = json.loads(subprocess.check_output(["git", "show", "HEAD:data/articles.json"], text=True))
+          after = load("data/articles.json")
+
+          def key(article):
+              return (
+                  article.get("id"),
+                  article.get("title"),
+                  article.get("link"),
+                  article.get("source"),
+                  article.get("date"),
+                  article.get("rare"),
+                  article.get("summary"),
+              )
+
+          old = {key(article) for article in before.get("articles") or []}
+          new = {key(article) for article in after.get("articles") or []}
+          changed = old != new
+          pathlib.Path("/tmp/ledger-changed").write_text("1" if changed else "0", encoding="utf-8")
+          if not changed:
+              print("Article list unchanged. No pull request.")
+              raise SystemExit(0)
+
+          old_ids = {article.get("id") for article in before.get("articles") or []}
+          new_ids = {article.get("id") for article in after.get("articles") or []}
+          added = [article for article in after.get("articles") or [] if article.get("id") not in old_ids]
+          removed = [article for article in before.get("articles") or [] if article.get("id") not in new_ids]
+
+          def line(article):
+              rare = "rare" if article.get("rare") else "not rare"
+              date = (article.get("date") or "undated")[:10]
+              summary = (article.get("summary") or "").strip()
+              if len(summary) > 280:
+                  summary = summary[:277].rstrip() + "..."
+              block = [
+                  f"- **{article.get('title') or 'Untitled'}**",
+                  f"  {article.get('source') or 'Unknown source'} · {date} · {rare}",
+                  f"  {article.get('link') or ''}",
+              ]
+              if summary:
+                  block.append(f"  {summary}")
+              return "\n".join(block)
+
+          date = subprocess.check_output(["bash", "-lc", "TZ=America/Phoenix date +%Y-%m-%d"], text=True).strip()
+          body = [
+              f"Weekly refresh for {date} (America/Phoenix).",
+              "",
+              "This pull request is the review gate. Merging it publishes this ledger. Closing it leaves the live site unchanged.",
+              "",
+              f"New articles: {len(added)}. Removed articles: {len(removed)}.",
+              f"Ledger after refresh: {after.get('article_count')} articles, {after.get('rare_count')} rare.",
+              "",
+              "## New articles",
+              "",
+          ]
+          body.extend(line(article) for article in added) if added else body.append("None.")
+          if removed:
+              body.extend(["", "## Removed articles", ""])
+              body.extend(line(article) for article in removed)
+          pathlib.Path("/tmp/refresh-pr-body.md").write_text("\n".join(body) + "\n", encoding="utf-8")
+          pathlib.Path("/tmp/refresh-date").write_text(date, encoding="utf-8")
+          print(f"{len(added)} added, {len(removed)} removed")
+          PY
+
+          if [ "$(cat /tmp/ledger-changed)" != "1" ]; then
+            exit 0
+          fi
+
+          DATE=$(cat /tmp/refresh-date)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B weekly-refresh
+          git add data/articles.json rss.xml sitemap.xml robots.txt
+          git commit -m "Weekly article refresh (${DATE})"
+          git push --force origin weekly-refresh
+
+          EXISTING=$(gh pr list --head weekly-refresh --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --title "Weekly article refresh (${DATE})" --body-file /tmp/refresh-pr-body.md
+          else
+            gh pr create --base main --head weekly-refresh --title "Weekly article refresh (${DATE})" --body-file /tmp/refresh-pr-body.md
+          fi

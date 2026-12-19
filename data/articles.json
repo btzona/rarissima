@@ -1,8 +1,8 @@
 {
   "site": "Rarissima",
   "subtitle": "Rare, cryptic, rediscovered, and newly described insect research",
-  "updated": "2026-12-16T20:43:57.721864+00:00",
-  "article_count": 175,
+  "updated": "2026-12-19T14:16:02.868928+00:00",
+  "article_count": 180,
   "rare_count": 108,
   "feeds": [
     {
@@ -45,19 +45,19 @@
       "id": "phys-plants-animals",
       "name": "Phys.org Plants & Animals",
       "ok": true,
-      "items": 2
+      "items": 4
     },
     {
       "id": "phys-ecology",
       "name": "Phys.org Ecology",
       "ok": true,
-      "items": 0
+      "items": 1
     },
     {
       "id": "frontiers-eco",
       "name": "Frontiers in Ecology and Evolution",
       "ok": true,
-      "items": 0
+      "items": 1
     },
     {
       "id": "pubmed",
@@ -69,11 +69,72 @@
       "id": "europepmc",
       "name": "Europe PMC",
       "ok": true,
-      "items": 7,
-      "warning": "2026-02: TimeoutError: The read operation timed out; 2026-03: TimeoutError: The read operation timed out; 2026-04: TimeoutError: The read operation timed out; 2026-05: TimeoutError: The read operation timed out"
+      "items": 104
     }
   ],
   "articles": [
+    {
+      "id": "6b95cc4ed6bfd6dc",
+      "title": "Birds may use ants as a natural defense against parasites",
+      "link": "https://phys.org/news/2026-12-birds-ants-natural-defense-parasites.html",
+      "summary": "In the wild, the impact of infection with harmful viruses, bacteria and parasites has encouraged the evolution of self-medication and preventive medication in organisms. Anting, the application of ants or ant substitutes to plumage, has been reported in more than 200 bird species worldwide. Several hypotheses have…",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-18T20:40:03+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "c17bac83c85db7b0",
+      "title": "Four decades of fieldwork uncover 79 new fly species in Costa Rica's tropical forests",
+      "link": "https://phys.org/news/2026-12-decades-fieldwork-uncover-fly-species.html",
+      "summary": "A new study from Costa Rica's Área de Conservación Guanacaste (ACG) has identified 79 species of parasitoid fly previously unknown to science, nearly doubling the number of known species worldwide in the genus Lespesia. The discoveries are the result of more than four decades of painstaking fieldwork, scientific…",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-18T17:20:01+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "68f6286ef83fc655",
+      "title": "Infection with common parasite may affect bees' survival as climate warms",
+      "link": "https://phys.org/news/2026-12-infection-common-parasite-affect-bees.html",
+      "summary": "For bees on a hot day, carrying a gut parasite may be like running a race with a heavy backpack—the extra load may drain energy and affect their ability to cope with the heat, according to an international study led by researchers at Penn State and San Francisco State University.",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-18T17:00:04+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "c5a097ac6a6c9006",
+      "title": "Army ants give first aid to wounded nestmates while raids are still underway",
+      "link": "https://phys.org/news/2026-12-army-ants-aid-wounded-nestmates.html",
+      "summary": "When army ants of the species Eciton burchellii set out on their raids, hundreds of thousands of individuals swarm through the forests of Central and South America. Their prey includes other ants, whose nests they attack. But those ants fight back, and the raids come at a high cost.",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-18T14:00:04+00:00",
+      "score": 25,
+      "rare": false,
+      "species": [
+        "Eciton burchellii"
+      ]
+    },
+    {
+      "id": "b6389e94f93b2168",
+      "title": "Diel microclimate and arthropod pest regulation in agroforestry",
+      "link": "https://www.frontiersin.org/articles/10.3389/fevo.2026.2042436",
+      "summary": "Agroforestry alters thermal exposure, but evidence that diel microclimate modification improves arthropod pest regulation remains uneven. This Mini Review integrates published field studies with supporting crop-physiology, thermal-biology, and trophic-interaction evidence. We distinguish measured changes in exposure…",
+      "source": "Frontiers in Ecology and Evolution",
+      "source_id": "frontiers-eco",
+      "date": "2026-12-18T00:00:00+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
     {
       "id": "80c1c0ec25783528",
       "title": "A buzz-worthy map: California's bee diversity revealed",

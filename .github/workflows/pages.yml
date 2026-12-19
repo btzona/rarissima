@@ -1,7 +1,7 @@
-# Refresh entomology feeds, then publish the static site to GitHub Pages.
-# The schedule is weekly: Wednesday 12:00 UTC, which is 5:00 AM in Arizona
-# (America/Phoenix, UTC-7, no daylight saving). Pushes to main and
-# workflow_dispatch still deploy, and those runs refresh the feeds too.
+# Publish the static site already committed on main.
+# Article fetches do not run here. A reviewed weekly-refresh pull request
+# is what updates data/articles.json and rss.xml. Merging that pull request,
+# or any other push to main, deploys the committed files as they are.
 #
 # configure-pages is called with enablement: true so it will try to turn Pages
 # on when the site does not exist yet. Creating a Pages site requires a token
@@ -10,16 +10,12 @@
 # source is GitHub Actions, the owner sets that once under
 # Settings → Pages → Build and deployment → Source.
 
-name: Refresh and deploy GitHub Pages
+name: Deploy GitHub Pages
 
 on:
   push:
     branches:
       - main
-  schedule:
-    # Wednesday 12:00 UTC = Wednesday 5:00 AM America/Phoenix (UTC-7, no DST).
-    # Day-of-week 3 is Wednesday. GitHub cron is UTC.
-    - cron: "0 12 * * 3"
   workflow_dispatch:
 
 permissions:
@@ -44,17 +40,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Refresh feeds
-        run: python3 fetch.py
-
       - name: Assemble static site
-        # Only the pages the browser needs. fetch.py, the workflow, README,
-        # and any previews/ or docs/ stay out of the published artifact.
+        # Publish the committed ledger and feed. Do not run fetch.py here.
+        # fetch.py, the workflow, README, and any previews/ stay out of the artifact.
         run: |
           rm -rf _site
           mkdir -p _site
