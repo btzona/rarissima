@@ -1,8 +1,8 @@
 {
   "site": "Rarissima",
   "subtitle": "Rare, cryptic, rediscovered, and newly described insect research",
-  "updated": "2026-12-19T14:16:02.868928+00:00",
-  "article_count": 180,
+  "updated": "2026-12-23T18:41:11.205163+00:00",
+  "article_count": 186,
   "rare_count": 108,
   "feeds": [
     {
@@ -15,7 +15,7 @@
       "id": "entomology-today",
       "name": "Entomology Today (ESA)",
       "ok": true,
-      "items": 9
+      "items": 10
     },
     {
       "id": "wiley-sysent",
@@ -27,13 +27,13 @@
       "id": "sciencedaily-zoology",
       "name": "ScienceDaily Zoology",
       "ok": true,
-      "items": 7
+      "items": 8
     },
     {
       "id": "sciencedaily-animals",
       "name": "ScienceDaily Animals",
       "ok": true,
-      "items": 2
+      "items": 1
     },
     {
       "id": "sciencedaily-ecology",
@@ -69,10 +69,86 @@
       "id": "europepmc",
       "name": "Europe PMC",
       "ok": true,
-      "items": 104
+      "items": 105
     }
   ],
   "articles": [
+    {
+      "id": "a5e3d48ea084f4a1",
+      "title": "Artificial hedges can help bees pollinate flowers",
+      "link": "https://phys.org/news/2026-12-artificial-hedges-bees-pollinate.html",
+      "summary": "Picture a bumblebee leaving a patch of flowers. Her next meal may lie across an open field. Eventually she must find her way back to the nest.",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-23T15:00:08+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "dcb2a25f37263d5e",
+      "title": "A simple neural ring model could explain why ants zigzag and monkeys make sudden turns",
+      "link": "https://phys.org/news/2026-12-simple-neural-ants-zigzag-monkeys.html",
+      "summary": "Imagine a desert ant running through the sand or a monkey roaming the rainforest: Although these animals inhabit very different environments, they face a common challenge. When moving through their surroundings, both animals must constantly decide where to go next. For example, should they approach the target…",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-22T19:50:02+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "a2ceec2d236ed4fe",
+      "title": "The Best of 2026 on Entomology Today",
+      "link": "https://entomologytoday.org/2026/12/22/best-of-2026-entomology-today/",
+      "summary": "The subjects of top posts on Entomology Today in 2026 included invasive Tropilaelaps mercedesae mites (top left and bottom right); Nannophya pygmaea, the smallest dragonfly known to science (top right); and brown recluse spiders ( Loxosceles reclusa, bottom left). (Photo credits: top left mite via Pest and Diseases…",
+      "source": "Entomology Today (ESA)",
+      "source_id": "entomology-today",
+      "date": "2026-12-22T15:00:36+00:00",
+      "score": 40,
+      "rare": false,
+      "species": [
+        "Tropilaelaps mercedesae",
+        "Nannophya pygmaea",
+        "Loxosceles reclusa"
+      ]
+    },
+    {
+      "id": "692b130fd4b1fed2",
+      "title": "Human scent primes the mosquito midgut for the metabolic demands of blood feeding",
+      "link": "https://www.nature.com/articles/s42003-026-11659-x",
+      "summary": "",
+      "source": "Nature (Entomology)",
+      "source_id": "nature-entomology",
+      "date": "2026-12-22T00:00:00+00:00",
+      "score": 40,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "e3891800c383e031",
+      "title": "Getting to Know What You Catch: An Insect Collection Primer",
+      "link": "https://entomologytoday.org/2026/12/21/know-what-you-catch-insect-collection-primer-entomology-students/",
+      "summary": "This post Getting to Know What You Catch: An Insect Collection Primer appeared first on Entomology Today - Brought to you by the Entomological Society of America. For students in entomology, collecting and identifying specimens is a foundational skill and an opportunity to build knowledge and understanding of insect…",
+      "source": "Entomology Today (ESA)",
+      "source_id": "entomology-today",
+      "date": "2026-12-21T18:45:28+00:00",
+      "score": 40,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "92a15eaca05aa0cc",
+      "title": "Scientists found the missing nutrients bees need, boosting colonies up to 15-fold",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261220203223.htm",
+      "summary": "Researchers discovered that supplying missing pollen nutrients enabled honeybee colonies to raise up to 15 times as many developing young to the pupal stage. More recent field trials of a related feed nearly halved winter colony losses, revealing the remarkable potential of improved bee nutrition.",
+      "source": "ScienceDaily Zoology",
+      "source_id": "sciencedaily-zoology",
+      "date": "2026-12-21T08:45:11+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
     {
       "id": "6b95cc4ed6bfd6dc",
       "title": "Birds may use ants as a natural defense against parasites",
