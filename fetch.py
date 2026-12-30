@@ -931,6 +931,15 @@ def article_kept(article: dict) -> bool:
         return False
     if BOILERPLATE_RE.search(blob):
         return False
+    # Reviewed out of the 23 Dec 2026 refresh. Match the headline only, so a
+    # later roundup or primer with a different title is not dropped by this rule.
+    if re.fullmatch(
+        r"The Best of 2026 on Entomology Today|"
+        r"Getting to Know What You Catch: An Insect Collection Primer",
+        title.strip(),
+        re.I,
+    ):
+        return False
     # A bird, mammal, or arachnid in the headline is the subject. A Latin
     # name of that animal, or the verb "flies", does not make it an insect
     # paper. An insect named alongside it ("beetles in bird nests") still stays.
