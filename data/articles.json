@@ -1,8 +1,8 @@
 {
   "site": "Rarissima",
   "subtitle": "Rare, cryptic, rediscovered, and newly described insect research",
-  "updated": "2026-12-23T18:41:11.205163+00:00",
-  "article_count": 184,
+  "updated": "2026-12-30T19:03:40.850121+00:00",
+  "article_count": 189,
   "rare_count": 108,
   "feeds": [
     {
@@ -45,13 +45,13 @@
       "id": "phys-plants-animals",
       "name": "Phys.org Plants & Animals",
       "ok": true,
-      "items": 4
+      "items": 5
     },
     {
       "id": "phys-ecology",
       "name": "Phys.org Ecology",
       "ok": true,
-      "items": 1
+      "items": 3
     },
     {
       "id": "frontiers-eco",
@@ -69,10 +69,70 @@
       "id": "europepmc",
       "name": "Europe PMC",
       "ok": true,
-      "items": 105
+      "items": 104
     }
   ],
   "articles": [
+    {
+      "id": "37046f940ac1a208",
+      "title": "Beetles, spiders and flies, oh my. Scientists find 2,000 critter species sharing our homes",
+      "link": "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html",
+      "summary": "Guess who else is home for the holidays? Ladybugs, stink bugs, spiders of all kinds and, in one unfortunate case, an alligator.",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-30T10:38:01+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "31d1028681418b27",
+      "title": "The zombie fungus that inspired “The Last of Us” has a disturbing new secret",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261229020627.htm",
+      "summary": "Scientists have discovered that the zombie fungus behind The Last of Us can leave dead ants clinging to plants for at least 10 months. These remarkably persistent corpses often form eerie “graveyards” that could make fungal outbreaks appear more widespread than they really are.",
+      "source": "ScienceDaily Zoology",
+      "source_id": "sciencedaily-zoology",
+      "date": "2026-12-29T23:18:10+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "8b954607eb808fa2",
+      "title": "AI models boost early warning of grasshopper plagues",
+      "link": "https://phys.org/news/2026-12-ai-boost-early-grasshopper-plagues.html",
+      "summary": "Researchers have developed two new machine-learning frameworks that integrate grasshopper developmental mechanisms to improve outbreak prediction accuracy and practical usability, addressing key limitations of existing early-warning models.",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-29T02:20:01+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "f3e11350243b1e41",
+      "title": "Open global sound library captures the buzz of 53 mosquito species",
+      "link": "https://phys.org/news/2026-12-global-library-captures-mosquito-species.html",
+      "summary": "Mosquito-borne diseases place an extremely heavy burden on human and animal health. In recent years, several technologies have been developed to monitor mosquito vectors, including deep-learning-based technologies used to detect mosquitoes and identify their species. These technologies can use either photos (of whole…",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-28T18:20:01+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
+    {
+      "id": "4acd31f39affd933",
+      "title": "'The Last of Us' fungus: Zombie-ant corpses really do last",
+      "link": "https://phys.org/news/2026-12-fungus-zombie-ant-corpses.html",
+      "summary": "Ahead of the 2027 return of HBO's popular post-apocalyptic drama, a study of the real-world fungus that inspired the show's zombifying infection has revealed that it causes ant corpses to \"hang on\"—both literally and figuratively—far longer than was previously expected.",
+      "source": "Phys.org Plants & Animals",
+      "source_id": "phys-plants-animals",
+      "date": "2026-12-28T12:00:01+00:00",
+      "score": 25,
+      "rare": false,
+      "species": []
+    },
     {
       "id": "a5e3d48ea084f4a1",
       "title": "Artificial hedges can help bees pollinate flowers",
